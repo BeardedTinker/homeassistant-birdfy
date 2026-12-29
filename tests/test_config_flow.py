@@ -79,3 +79,35 @@ class OptionsFlowTest(unittest.IsolatedAsyncioTestCase):
             self.saved_links[CONF_RECAP_UUID],
         )
         self.flow.hass.config_entries.async_update_entry.assert_not_called()
+
+    async def test_recap_share_link_saves_only_uuid(self) -> None:
+        """Validate a pasted link using its UUID and store only that identifier."""
+        form = await self.flow.async_step_init()
+        submission = form["data_schema"](
+            {CONF_RECAP_UUID: "https://recap.birdfy.com/?uuid=new-recap"}
+        )
+        with (
+            patch("custom_components.birdfy.config_flow.async_get_clientsession"),
+            patch("custom_components.birdfy.config_flow.BirdfyRecapApi") as api,
+        ):
+            api.return_value.async_validate_uuid = AsyncMock(return_value=True)
+            result = await self.flow.async_step_init(submission)
+
+        self.assertEqual(result["type"], FlowResultType.CREATE_ENTRY)
+        self.assertEqual(api.call_args.args[0], "new-recap")
+        update = self.flow.hass.config_entries.async_update_entry
+        self.assertEqual(update.call_args.kwargs["data"], {CONF_RECAP_UUID: "new-recap"})
+
+    async def test_wrong_share_link_marks_recap_field(self) -> None:
+        """An invalid Recap link is reported on the field and not requested or saved."""
+        with (
+            patch("custom_components.birdfy.config_flow.async_get_clientsession"),
+            patch("custom_components.birdfy.config_flow.BirdfyRecapApi") as api,
+        ):
+            result = await self.flow.async_step_init(
+                {CONF_RECAP_UUID: "https://highlight.birdfy.com/?uuid=new-recap"}
+            )
+
+        self.assertEqual(result["errors"], {CONF_RECAP_UUID: "invalid_recap_uuid"})
+        api.assert_not_called()
+        self.flow.hass.config_entries.async_update_entry.assert_not_called()

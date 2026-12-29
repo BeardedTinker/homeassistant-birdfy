@@ -40,7 +40,7 @@ At least one of these configuration methods is required:
 - **Birdfy account email and password** enable authenticated Moments, feeder
   discovery, new-arrival events, compact Moments entities, and the card.
 - **Highlight UUID** enables the legacy shared Highlights sensors.
-- **Recap UUID** enables the legacy monthly Recap sensors.
+- **Monthly Recap share link** enables the official monthly Recap sensors. Paste the full share URL or its UUID.
 
 The account password is converted to the digest required by Birdfy before it is
 stored. Renewable authentication tokens are refreshed and persisted by the
@@ -48,8 +48,12 @@ integration.
 
 ### Finding share UUIDs
 
-Open **Highlights** or **Recap** in the Birdfy app and copy the value after
-`uuid=` from the generated share URL:
+In the Birdfy app, open **Monthly Recap → Share** and paste the full link into the
+integration. Each link points to a specific report. To see a newer report, open
+**Settings → Devices & services → Birdfy → Configure** and replace the link.
+
+For **Highlights**, copy the value after `uuid=` from its share URL. You can also
+enter only the UUID for a Monthly Recap link:
 
 ```text
 https://highlight.birdfy.com/?uuid=YOUR_UUID

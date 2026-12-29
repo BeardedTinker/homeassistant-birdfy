@@ -20,7 +20,7 @@ from .account_api import (
     BirdfyAuthenticationError,
 )
 from .api import BirdfyHighlightsApi, BirdfyRecapApi
-from .config_data import password_digest
+from .config_data import password_digest, recap_uuid_from_share_input
 from .const import (
     CONF_DATE_RANGE,
     CONF_PASSWORD,
@@ -61,7 +61,10 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str,
     username = data.get(CONF_USERNAME, "").strip()
     password = data.get(CONF_PASSWORD, "")
     uuid = data.get(CONF_UUID, "").strip()
-    recap_uuid = data.get(CONF_RECAP_UUID, "").strip()
+    try:
+        recap_uuid = recap_uuid_from_share_input(data.get(CONF_RECAP_UUID, ""))
+    except ValueError:
+        raise InvalidRecapUUID from None
 
     if not any((username, password, uuid, recap_uuid)):
         raise MissingConfiguration
@@ -152,7 +155,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except InvalidUUID:
                 errors["base"] = "invalid_uuid"
             except InvalidRecapUUID:
-                errors["base"] = "invalid_recap_uuid"
+                errors[CONF_RECAP_UUID] = "invalid_recap_uuid"
             except Exception:  # pylint: disable=broad-except
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
@@ -231,7 +234,7 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                 except InvalidUUID:
                     errors["base"] = "invalid_uuid"
                 except InvalidRecapUUID:
-                    errors["base"] = "invalid_recap_uuid"
+                    errors[CONF_RECAP_UUID] = "invalid_recap_uuid"
                 except Exception:  # pylint: disable=broad-except
                     _LOGGER.exception("Unexpected exception in options flow")
                     errors["base"] = "unknown"
