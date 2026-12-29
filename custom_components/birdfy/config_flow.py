@@ -261,8 +261,8 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                         )
                         return self.async_create_entry(title="", data={})
 
-        current_uuid = self.config_entry.data.get(CONF_UUID, "")
-        current_recap_uuid = self.config_entry.data.get(CONF_RECAP_UUID, "")
+        # Prefill share links without restoring them when the UI omits cleared fields.
+        share_links = self.config_entry.data if user_input is None else user_input
         current_username = self.config_entry.data.get(CONF_USERNAME, "")
 
         return self.async_show_form(
@@ -281,8 +281,16 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                             type=selector.TextSelectorType.PASSWORD,
                         )
                     ),
-                    vol.Optional(CONF_UUID, default=current_uuid): str,
-                    vol.Optional(CONF_RECAP_UUID, default=current_recap_uuid): str,
+                    vol.Optional(
+                        CONF_UUID,
+                        description={"suggested_value": share_links.get(CONF_UUID, "")},
+                    ): str,
+                    vol.Optional(
+                        CONF_RECAP_UUID,
+                        description={
+                            "suggested_value": share_links.get(CONF_RECAP_UUID, "")
+                        },
+                    ): str,
                 }
             ),
             errors=errors,
