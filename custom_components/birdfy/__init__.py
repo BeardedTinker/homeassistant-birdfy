@@ -11,6 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.typing import ConfigType
 
 from .account_api import (
@@ -252,6 +253,35 @@ async def async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     if entry_store and entry_store.get("runtime_signature") == signature:
         return
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: ConfigEntry, device_entry: DeviceEntry
+) -> bool:
+    """Allow manual removal of legacy Highlights devices no longer in use."""
+    if device_entry.model != "Highlights API" or len(device_entry.identifiers) != 1:
+        return False
+
+    ((domain, identifier),) = device_entry.identifiers
+    if domain != DOMAIN:
+        return False
+
+    entry_store = hass.data.get(DOMAIN, {}).get(entry.entry_id, {})
+    active_highlights = entry_store.get("coordinators", {})
+    if identifier == entry.entry_id:
+        # The default Highlights device is created only without date ranges.
+        has_default = bool(entry.data.get(CONF_UUID)) and not entry.subentries
+        return not has_default and "default" not in active_highlights
+
+    prefix = f"{entry.entry_id}_"
+    if not identifier.startswith(prefix):
+        return False
+    subentry_id = identifier.removeprefix(prefix)
+    return (
+        bool(subentry_id)
+        and subentry_id not in entry.subentries
+        and subentry_id not in active_highlights
+    )
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
