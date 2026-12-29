@@ -40,7 +40,7 @@ At least one of these configuration methods is required:
 - **Birdfy account email and password** enable authenticated Moments, feeder
   discovery, new-arrival events, compact Moments entities, and the card.
 - **Highlight UUID** enables the legacy shared Highlights sensors.
-- **Recap UUID** enables the legacy monthly Recap sensors.
+- **Monthly Recap share link** enables the official monthly Recap sensors. Paste the full share URL or its UUID.
 
 The account password is converted to the digest required by Birdfy before it is
 stored. Renewable authentication tokens are refreshed and persisted by the
@@ -48,8 +48,23 @@ integration.
 
 ### Finding share UUIDs
 
-Open **Highlights** or **Recap** in the Birdfy app and copy the value after
-`uuid=` from the generated share URL:
+**Monthly Recap links must be replaced each month if you want the latest report.**
+Birdfy makes a share link for one report. Home Assistant refreshes that report
+but does not find the next month's link automatically.
+
+1. In the Birdfy app, open the report you want and tap **Share**.
+2. In Home Assistant, go to **Settings → Devices & services → Birdfy → Configure**.
+3. Paste the new link into **Monthly Recap share link** and save.
+
+If Home Assistant is still showing an older report after the first seven days
+of a new month, check **Settings → System → Repairs** for a Birdfy reminder. The
+reminder shows the date of the current report; it does not mean that Birdfy has
+already published a newer one. It clears when the reported month catches up or
+you clear the Recap field. You can also ignore the reminder if you want to keep
+an older report.
+
+For **Highlights**, copy the value after `uuid=` from its share URL. You can also
+enter only the UUID for a Monthly Recap link:
 
 ```text
 https://highlight.birdfy.com/?uuid=YOUR_UUID

@@ -67,6 +67,32 @@ class ConfigDataTest(unittest.TestCase):
             config_data.runtime_configuration_signature(after),
         )
 
+    def test_recap_share_inputs(self) -> None:
+        """Accept bare identifiers, full URLs, and blanks used to clear the setting."""
+        for value, expected in (
+            ("  ", ""),
+            (" old-recap ", "old-recap"),
+            (" https://recap.birdfy.com/?uuid=sample-recap ", "sample-recap"),
+            ("https://recap.birdfy.com/?utm_source=app&uuid=sample-recap", "sample-recap"),
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(config_data.recap_uuid_from_share_input(value), expected)
+
+    def test_invalid_recap_share_urls(self) -> None:
+        """Reject wrong hosts and missing, duplicate, or malformed UUID parameters."""
+        for value in (
+            "https://highlight.birdfy.com/?uuid=sample-recap",
+            "https://recap.birdfy.com.example.test/?uuid=sample-recap",
+            "https://someone@recap.birdfy.com/?uuid=sample-recap",
+            "http://recap.birdfy.com/?uuid=sample-recap",
+            "https://recap.birdfy.com/",
+            "https://recap.birdfy.com/?uuid=",
+            "https://recap.birdfy.com/?uuid=one&uuid=two",
+            "https://recap.birdfy.com/?uuid=one%20two",
+        ):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                config_data.recap_uuid_from_share_input(value)
+
 
 if __name__ == "__main__":
     unittest.main()

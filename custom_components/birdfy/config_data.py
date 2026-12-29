@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 from typing import Any, Mapping
+from urllib.parse import parse_qs, urlsplit
 
 from .const import (
     CONF_PASSWORD,
@@ -22,6 +23,22 @@ def password_digest(password: str) -> str:
         password.encode(),
         usedforsecurity=False,
     ).hexdigest()
+
+
+def recap_uuid_from_share_input(value: str) -> str:
+    """Accept a raw Recap UUID or extract it from a Birdfy share URL."""
+    value = value.strip()
+    if not value or re.fullmatch(r"[A-Za-z0-9._~-]+", value):
+        return value
+
+    url = urlsplit(value)
+    if url.scheme != "https" or url.netloc.lower() != "recap.birdfy.com":
+        raise ValueError("Expected a Birdfy Recap share URL")
+
+    uuids = parse_qs(url.query, keep_blank_values=True).get("uuid", [])
+    if len(uuids) != 1 or not re.fullmatch(r"[A-Za-z0-9._~-]+", uuids[0]):
+        raise ValueError("Expected one Recap UUID in the share URL")
+    return uuids[0]
 
 
 def runtime_configuration_signature(

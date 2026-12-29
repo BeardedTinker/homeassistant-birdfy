@@ -8,13 +8,13 @@
           "username": "Birdfy account email (optional)",
           "password": "Birdfy account password (optional)",
           "uuid": "Highlight UUID",
-          "recap_uuid": "Recap UUID (optional)"
+          "recap_uuid": "Monthly Recap share link (optional)"
         },
         "data_description": {
           "username": "Required with a password to enable the live Moments feed and new-arrival events.",
           "password": "Stored as the digest required by the Birdfy API, not as clear text.",
           "uuid": "Optional UUID from a Birdfy highlights share link.",
-          "recap_uuid": "Optional. The UUID from your Birdfy monthly recap share link. This may be different from your highlights UUID."
+          "recap_uuid": "In the Birdfy app, open Monthly Recap, tap Share, and paste the full link or just its UUID. Each link shows one report; replace it in Configure each month to keep Recap current."
         }
       }
     },
@@ -22,7 +22,7 @@
       "cannot_connect": "Unable to connect to Birdfy. Please try again.",
       "invalid_auth": "Invalid Birdfy account email or password.",
       "invalid_uuid": "Invalid Highlight UUID. Please check the UUID and try again.",
-      "invalid_recap_uuid": "Invalid Recap UUID. Please check the UUID and try again.",
+      "invalid_recap_uuid": "Could not load this Monthly Recap. Check the share link or UUID and try again.",
       "missing_configuration": "Enter an account login, Highlight UUID, or Recap UUID.",
       "no_devices": "The account has no recognized Birdfy feeder cameras.",
       "unknown": "Unexpected error occurred."
@@ -40,13 +40,13 @@
           "username": "Birdfy account email",
           "password": "Birdfy account password",
           "uuid": "Highlight UUID",
-          "recap_uuid": "Recap UUID"
+          "recap_uuid": "Monthly Recap share link"
         },
         "data_description": {
           "username": "Leave empty to disable the authenticated Moments feed.",
           "password": "Leave empty to retain the existing password when the email is unchanged.",
           "uuid": "Optional UUID from a Birdfy highlights share link.",
-          "recap_uuid": "The UUID from your Birdfy monthly recap share link. Leave empty to disable recap sensors."
+          "recap_uuid": "Each Share link is for one report. To keep Monthly Recap current, paste a new link from the Birdfy app each month. Leave empty to disable Recap sensors and reminders."
         }
       }
     },
@@ -54,7 +54,7 @@
       "cannot_connect": "Unable to connect to Birdfy. Please try again.",
       "invalid_auth": "Invalid Birdfy account email or password.",
       "invalid_uuid": "Invalid Highlight UUID. Please check the UUID and try again.",
-      "invalid_recap_uuid": "Invalid Recap UUID. Please check the UUID and try again.",
+      "invalid_recap_uuid": "Could not load this Monthly Recap. Check the share link or UUID and try again.",
       "already_configured": "This Birdfy account or Highlight UUID is already configured.",
       "missing_configuration": "Enter an account login, Highlight UUID, or Recap UUID.",
       "no_devices": "The account has no recognized Birdfy feeder cameras.",
@@ -90,6 +90,12 @@
           }
         }
       }
+    }
+  },
+  "issues": {
+    "stale_recap": {
+      "title": "Birdfy Monthly Recap is out of date",
+      "description": "Home Assistant is showing the Birdfy report dated {report_date}. Each Share link points to one report and does not roll over to the next month.\n\nIf a newer Recap is available in the Birdfy app, open it and tap **Share**, then paste the full link into **Settings → Devices & services → Birdfy → Configure → Monthly Recap share link**. To stop tracking Monthly Recap, clear that field."
     }
   },
   "selector": {

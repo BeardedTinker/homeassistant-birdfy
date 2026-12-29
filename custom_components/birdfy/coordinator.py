@@ -15,6 +15,7 @@ from .api import (
     get_date_range_timestamps,
 )
 from .const import (
+    CONF_RECAP_UUID,
     DEFAULT_DATE_RANGE,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
@@ -23,6 +24,7 @@ from .const import (
     RECAP_SCAN_INTERVAL,
 )
 from .moments_fetcher import BirdfyMomentsFetcher, MomentsFeedError
+from .recap_reminder import async_update_recap_reminder
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -139,15 +141,21 @@ class BirdfyRecapCoordinator(DataUpdateCoordinator):
         )
         self.api = api
         self.entry = entry
+        self._recap_uuid = entry.data.get(CONF_RECAP_UUID)
 
     async def _async_update_data(self) -> dict:
         """Fetch recap data from API."""
         try:
             data = await self.api.async_get_recap()
+            statistics_date = data.get("statisticsDate")
+            if self._recap_uuid == self.entry.data.get(CONF_RECAP_UUID):
+                async_update_recap_reminder(
+                    self.hass, self.entry.entry_id, statistics_date
+                )
 
             # Process and return the recap data
             return {
-                "statistics_date": data.get("statisticsDate"),
+                "statistics_date": statistics_date,
                 "duration": data.get("duration"),
                 "event_count": data.get("eventCount", 0),
                 "bird_species_count": data.get("birdSpeciesCount", 0),
