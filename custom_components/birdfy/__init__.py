@@ -42,6 +42,7 @@ from .coordinator import (
 )
 from .frontend import async_register_frontend
 from .moments_fetcher import BirdfyMomentsFetcher
+from .recap_reminder import async_clear_recap_reminder
 from .services import async_setup_services
 
 _LOGGER = logging.getLogger(__name__)
@@ -75,6 +76,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     password = str(entry.data.get(CONF_PASSWORD) or "")
     has_account = bool(username and password)
 
+    recap_uuid = entry.data.get(CONF_RECAP_UUID)
+    if not recap_uuid:
+        async_clear_recap_reminder(hass, entry.entry_id)
+
     highlight_uuid = str(entry.data.get(CONF_UUID) or "").strip()
     if highlight_uuid:
         api = BirdfyHighlightsApi(highlight_uuid, session)
@@ -105,7 +110,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 )
             entry_store["coordinators"]["default"] = coordinator
 
-    recap_uuid = entry.data.get(CONF_RECAP_UUID)
     if recap_uuid:
         recap_api = BirdfyRecapApi(recap_uuid, session)
         recap_coordinator = BirdfyRecapCoordinator(hass, recap_api, entry)
@@ -290,3 +294,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass.data[DOMAIN].pop(entry.entry_id, None)
 
     return unload_ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove the Recap reminder for the deleted integration entry."""
+    async_clear_recap_reminder(hass, entry.entry_id)

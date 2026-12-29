@@ -48,9 +48,20 @@ integration.
 
 ### Finding share UUIDs
 
-In the Birdfy app, open **Monthly Recap → Share** and paste the full link into the
-integration. Each link points to a specific report. To see a newer report, open
-**Settings → Devices & services → Birdfy → Configure** and replace the link.
+**Monthly Recap links must be replaced each month if you want the latest report.**
+Birdfy makes a share link for one report. Home Assistant refreshes that report
+but does not find the next month's link automatically.
+
+1. In the Birdfy app, open the report you want and tap **Share**.
+2. In Home Assistant, go to **Settings → Devices & services → Birdfy → Configure**.
+3. Paste the new link into **Monthly Recap share link** and save.
+
+If Home Assistant is still showing an older report after the first seven days
+of a new month, check **Settings → System → Repairs** for a Birdfy reminder. The
+reminder shows the date of the current report; it does not mean that Birdfy has
+already published a newer one. It clears when the reported month catches up or
+you clear the Recap field. You can also ignore the reminder if you want to keep
+an older report.
 
 For **Highlights**, copy the value after `uuid=` from its share URL. You can also
 enter only the UUID for a Monthly Recap link:

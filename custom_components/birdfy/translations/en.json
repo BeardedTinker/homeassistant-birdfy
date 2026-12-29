@@ -14,7 +14,7 @@
           "username": "Required with a password to enable the live Moments feed and new-arrival events.",
           "password": "Stored as the digest required by the Birdfy API, not as clear text.",
           "uuid": "Optional UUID from a Birdfy highlights share link.",
-          "recap_uuid": "In the Birdfy app, open Monthly Recap, tap Share, and paste the full link here. You can also enter just the UUID."
+          "recap_uuid": "In the Birdfy app, open Monthly Recap, tap Share, and paste the full link or just its UUID. Each link shows one report; replace it in Configure each month to keep Recap current."
         }
       }
     },
@@ -46,7 +46,7 @@
           "username": "Leave empty to disable the authenticated Moments feed.",
           "password": "Leave empty to retain the existing password when the email is unchanged.",
           "uuid": "Optional UUID from a Birdfy highlights share link.",
-          "recap_uuid": "Paste the full Share link or its UUID from the report you want to show. Paste a new link when a newer report is available. Leave empty to disable Recap sensors."
+          "recap_uuid": "Each Share link is for one report. To keep Monthly Recap current, paste a new link from the Birdfy app each month. Leave empty to disable Recap sensors and reminders."
         }
       }
     },
@@ -90,6 +90,12 @@
           }
         }
       }
+    }
+  },
+  "issues": {
+    "stale_recap": {
+      "title": "Birdfy Monthly Recap is out of date",
+      "description": "Home Assistant is showing the Birdfy report dated {report_date}. Each Share link points to one report and does not roll over to the next month.\n\nIf a newer Recap is available in the Birdfy app, open it and tap **Share**, then paste the full link into **Settings → Devices & services → Birdfy → Configure → Monthly Recap share link**. To stop tracking Monthly Recap, clear that field."
     }
   },
   "selector": {
