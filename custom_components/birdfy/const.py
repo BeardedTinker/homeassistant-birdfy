@@ -6,6 +6,13 @@ CONF_UUID = "uuid"
 CONF_RECAP_UUID = "recap_uuid"
 CONF_DATE_RANGE = "date_range"
 CONF_SUBENTRY_NAME = "name"
+CONF_USERNAME = "username"
+CONF_PASSWORD = "password"
+CONF_TOKEN = "token"
+CONF_REFRESH_TOKEN = "refresh_token"
+CONF_USER_ID = "user_id"
+CONF_REGION = "region"
+CONF_UDID = "udid"
 
 # Subentry types
 SUBENTRY_TYPE_DATE_RANGE = "date_range"
@@ -13,9 +20,26 @@ SUBENTRY_TYPE_DATE_RANGE = "date_range"
 API_URL = "https://api2.nvts.co/moments/h5CuratedData"
 RECAP_API_URL = "https://api2.nvts.co/moments/community/recapData"
 
+# Reverse-engineered Netvue/Birdfy account API.
+AUTH_BASE_URL = "https://localweb.netvue.co/v1/"
+CENTRAL_API_BASE_URL = "https://centralapi.nvts.co/"
+DEFAULT_UCID = "513774810c"
+MOMENTS_BASE_URL = "https://api2.netvue.co/"
+MOMENTS_BASE_URL_TEMPLATE = "https://{region}-api2.netvue.co/"
+
 # Update interval in minutes
 DEFAULT_SCAN_INTERVAL = 15
+MOMENTS_SCAN_INTERVAL = 5
 RECAP_SCAN_INTERVAL = 60  # Recap data changes less frequently
+
+EVENT_NEW_MOMENT = f"{DOMAIN}_new_moment"
+
+SERVICE_GET_MOMENTS = "get_moments"
+ATTR_DEVICE_ID = "device_id"
+ATTR_LIMIT = "limit"
+CARD_DEFAULT_LIMIT = 20
+CARD_MAX_LIMIT = 20
+CARD_CACHE_TTL = 60
 
 # Date range options
 DATE_RANGE_TODAY = "today"

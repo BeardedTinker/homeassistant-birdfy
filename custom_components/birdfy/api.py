@@ -100,7 +100,7 @@ class BirdfyHighlightsApi:
         if end_time is not None:
             params["endTime"] = str(end_time)
 
-        _LOGGER.debug("Fetching highlights with params: %s", params)
+        _LOGGER.debug("Fetching Birdfy Highlights")
 
         try:
             async with self._session.get(
@@ -110,14 +110,24 @@ class BirdfyHighlightsApi:
                 data = await response.json()
 
                 if data.get("message"):
-                    raise BirdfyHighlightsApiError(data["message"])
+                    raise BirdfyHighlightsApiError(
+                        "Birdfy Highlights rejected the request"
+                    )
 
                 return data
 
-        except aiohttp.ClientError as err:
-            raise BirdfyHighlightsApiError(f"Error communicating with API: {err}")
+        except aiohttp.ClientResponseError as err:
+            raise BirdfyHighlightsApiError(
+                f"Birdfy Highlights request failed (HTTP {err.status})"
+            ) from None
         except asyncio.TimeoutError:
-            raise BirdfyHighlightsApiError("Timeout communicating with API")
+            raise BirdfyHighlightsApiError(
+                "Timeout communicating with Highlights API"
+            ) from None
+        except aiohttp.ClientError:
+            raise BirdfyHighlightsApiError(
+                "Error communicating with Highlights API"
+            ) from None
 
     async def async_get_for_date_range(self, date_range: str) -> dict:
         """Fetch highlights for a specific date range option."""
@@ -152,7 +162,7 @@ class BirdfyRecapApi:
         if need_history:
             params["needHistory"] = "1"
 
-        _LOGGER.debug("Fetching recap with params: %s", params)
+        _LOGGER.debug("Fetching Birdfy Recap")
 
         try:
             async with self._session.get(
@@ -172,14 +182,18 @@ class BirdfyRecapApi:
                 data = await response.json()
 
                 if data.get("message"):
-                    raise BirdfyRecapApiError(data["message"])
+                    raise BirdfyRecapApiError("Birdfy Recap rejected the request")
 
                 return data
 
-        except aiohttp.ClientError as err:
-            raise BirdfyRecapApiError(f"Error communicating with Recap API: {err}")
+        except aiohttp.ClientResponseError as err:
+            raise BirdfyRecapApiError(
+                f"Birdfy Recap request failed (HTTP {err.status})"
+            ) from None
         except asyncio.TimeoutError:
-            raise BirdfyRecapApiError("Timeout communicating with Recap API")
+            raise BirdfyRecapApiError("Timeout communicating with Recap API") from None
+        except aiohttp.ClientError:
+            raise BirdfyRecapApiError("Error communicating with Recap API") from None
 
     async def async_validate_uuid(self) -> bool:
         """Validate that the recap UUID is valid by making a test request."""
