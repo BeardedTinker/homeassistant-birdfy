@@ -1,8 +1,11 @@
 # Birdfy for Home Assistant
 
-An unofficial Home Assistant integration for Birdfy feeder cameras. It supports
-authenticated Moments, legacy Highlight/Recap share links, new-arrival events,
-compact entities, and a bundled Lovelace card.
+An unofficial, independently maintained fork of
+[dakahler/homeassistant-birdfy](https://github.com/dakahler/homeassistant-birdfy).
+Thanks to the original project for Highlights and Monthly Recap support. This
+fork adds authenticated Moments, new-arrival events, feeder sensors, and a
+bundled Lovelace card. See [our releases](https://github.com/BeardedTinker/homeassistant-birdfy/releases/latest)
+for the latest stable version.
 
 ## Features
 
@@ -19,19 +22,52 @@ the response in memory for 60 seconds.
 
 ## Installation
 
-### HACS
+**Already using Birdfy?** Read [Switching from the original integration](#switching-from-the-original-integration)
+before installing. The Birdfy entry in the default Marketplace catalog is the
+original project. This fork is currently available as a custom repository.
 
-1. In HACS, open **Integrations**.
-2. Add `https://github.com/BeardedTinker/homeassistant-birdfy` as a custom
-   **Integration** repository.
-3. Install **Birdfy**.
+### Marketplace (Home Assistant 2026.11 and newer)
+
+[![Open Birdfy in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=BeardedTinker&repository=homeassistant-birdfy&category=integration)
+
+1. As an administrator, open **Settings → Marketplace** and choose **Add from link**.
+2. Enter `https://github.com/BeardedTinker/homeassistant-birdfy` and select
+   **Integration** if prompted. Connect GitHub if Marketplace asks.
+3. Install **Birdfy** from `BeardedTinker/homeassistant-birdfy`. Restart Home
+   Assistant if prompted.
+4. Open **Settings → Devices & services → Add integration** and select **Birdfy**.
+
+### HACS (Home Assistant 2026.10 and older)
+
+1. Open HACS and choose **Custom repositories** from the menu.
+2. Add `https://github.com/BeardedTinker/homeassistant-birdfy` as an
+   **Integration**.
+3. Download **Birdfy** from `BeardedTinker/homeassistant-birdfy`.
 4. Restart Home Assistant.
-5. Add the integration under **Settings > Devices & services**.
+5. Open **Settings → Devices & services → Add integration** and select **Birdfy**.
 
-### Manual
+### Manual installation
 
-Copy `custom_components/birdfy` into Home Assistant's `custom_components`
-directory, restart Home Assistant, and add the integration from the UI.
+For a new installation, download the source archive from
+[our latest release](https://github.com/BeardedTinker/homeassistant-birdfy/releases/latest).
+Copy its `custom_components/birdfy` folder into your Home Assistant
+configuration's `custom_components` directory, restart Home Assistant, and add
+**Birdfy** under **Settings → Devices & services**. Manual installations do not
+receive update notifications from this repository through Marketplace.
+
+### Switching from the original integration
+
+Both repositories use the same Home Assistant domain (`birdfy`) and install into
+`custom_components/birdfy`. **Do not install both repositories.** If the original
+is already installed through Marketplace, adding this fork as a custom repository
+does not switch where your updates come from.
+
+Marketplace [does not currently support switching the installed repository
+while keeping the integration configured](https://github.com/home-assistant/core/issues/197217).
+If keeping your existing configuration and entities matters, leave the original
+installation in place for now. Do not delete the Birdfy configuration from
+**Devices & services** just to switch sources. The steps above are for fresh
+installations; this project does not yet provide a tested Marketplace migration.
 
 ## Configuration
 
